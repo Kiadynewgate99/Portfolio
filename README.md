@@ -1,5 +1,9 @@
 # chotso portfolio
 
+[![CI](https://github.com/Kiadynewgate99/Portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kiadynewgate99/Portfolio/actions/workflows/ci.yml)
+[![CD — Déploiement GitHub Pages](https://github.com/Kiadynewgate99/Portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Kiadynewgate99/Portfolio/actions/workflows/deploy.yml)
+[![Site en ligne](https://img.shields.io/badge/site-kiadynewgate99.github.io%2FPortfolio-000000)](https://kiadynewgate99.github.io/Portfolio/)
+
 Modular vanilla JS (ES modules). Open through a local server, e.g.:
 
     python3 -m http.server 8000
