@@ -1,0 +1,9 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs du serveur local
+*.log
+
+# Caches Python (serveur de développement)
+__pycache__/
