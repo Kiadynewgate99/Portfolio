@@ -15,6 +15,10 @@ then visit http://localhost:8000
 - Portrait: `assets/img/image1.png` · project numbers use the local `DejaVu Sans` digit subset: `assets/fonts/dejavu-digits.woff`
 - CV (LaTeX): sources `assets/docs/cv_en.tex` / `cv_fr.tex` → `assets/cv-en.pdf` / `assets/cv-fr.pdf` (downloadable in English or French) + PNG previews `assets/img/cv-en.png` / `cv-fr.png` shown in the CV section. Regenerate with `assets/docs/build-cv.sh` (tectonic, pdflatex or xelatex; PNG via pdftoppm).
 
+## Licence
+
+Tous droits réservés — voir [LICENSE](LICENSE). Le code source ne peut pas être copié, modifié ni redistribué sans autorisation écrite de l'auteur. La consultation du site déployé (par exemple par un recruteur) n'accorde aucune licence de réutilisation du code.
+
 ## Continuous integration & deployment
 
 - **CI** (`.github/workflows/ci.yml`): every pull request and push to `main` checks the JavaScript syntax, the ES-module imports, the existence of referenced assets (HTML, CSS, portrait) and the icon keys used by projects.
