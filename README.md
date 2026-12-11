@@ -13,6 +13,7 @@ then visit http://localhost:8000
 - Edit content in `js/data/` (profile, stack levels, projects, icons)
 - Components in `js/components/`, effects in `js/modules/`
 - Portrait: `assets/img/image1.png` · project numbers use the local `DejaVu Sans` digit subset: `assets/fonts/dejavu-digits.woff`
+- CV (LaTeX): sources `assets/docs/cv_en.tex` / `cv_fr.tex` → `assets/cv-en.pdf` / `assets/cv-fr.pdf` (downloadable in English or French) + PNG previews `assets/img/cv-en.png` / `cv-fr.png` shown in the CV section. Regenerate with `assets/docs/build-cv.sh` (tectonic, pdflatex or xelatex; PNG via pdftoppm).
 
 ## Continuous integration & deployment
 

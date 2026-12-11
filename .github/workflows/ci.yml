@@ -65,6 +65,17 @@ jobs:
               if not Path(t.removeprefix('./')).exists():
                   errs.append(f"js/data/profile.js: avatar introuvable: {t}")
 
+          # 4bis. Chaque PDF du CV référencé dans le profil doit exister (EN + FR, générés depuis LaTeX)
+          for t in re.findall(r"'\./assets/[^']+\.pdf'", Path('js/data/profile.js').read_text(encoding='utf-8')):
+              if not Path(t.strip("'").removeprefix('./')).exists():
+                  errs.append(f"js/data/profile.js: CV introuvable: {t}")
+          # 4ter. Les aperçus PNG du CV affichés sur la page doivent exister aussi
+          for t in ("assets/img/cv-en.png", "assets/img/cv-fr.png"):
+              if not Path(t).exists():
+                  errs.append(f"aperçu CV introuvable: {t} (régénérer via assets/docs/build-cv.sh)")
+          if not Path('assets/docs/build-cv.sh').exists():
+              errs.append("assets/docs/build-cv.sh: script de génération du CV introuvable")
+
           # 5. Chaque clé de stack d'un projet doit avoir une icône définie
           icons = set(re.findall(r"^  (\w+):\s*\{", Path('js/data/icons.js').read_text(encoding='utf-8'), re.M))
           projects = Path('js/data/projects.js').read_text(encoding='utf-8')

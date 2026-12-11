@@ -1,0 +1,127 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+\fi
+\hypersetup{pdftitle={Kiady Franky Rakotomalala - CV (English)},pdfauthor={Kiady Franky Rakotomalala}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\ifPDFTeX
+  \pdfgentounicode=1
+\fi
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\begin{document}
+\begin{center}
+    \textbf{\Huge \scshape Kiady Franky Rakotomalala} \\ \vspace{2pt}
+    \small Software Engineering $|$ Algorithmic Thinking $|$ Applied Computing \\ \vspace{2pt}
+    \small +261 38 22 043 03 $|$ \href{mailto:kiadyfranky145@gmail.com}{\underline{kiadyfranky145@gmail.com}} $|$
+    \href{https://github.com/Kiadynewgate99}{\underline{github.com/Kiadynewgate99}} $|$
+    \href{https://chotso-sage.vercel.app/}{\underline{chotso-sage.vercel.app}} $|$ Antananarivo, Madagascar
+\end{center}
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bachelor's in Computer Science, Year 2 -- SIO track}{2025 -- 2027 (ongoing)}
+      {Esmia Innovation}{Madagascar}
+      \resumeItemListStart
+        \resumeItem{Year 1: GPA of 14.23/20 (S1) and 16.82/20 (S2), among the top students of the class}
+        \resumeItem{Algorithms and data structures, OOP (Java), Python, web (React, Node.js), SQL, Linux, HCI, linear algebra}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{YUI -- Urban Transport Analytics \& Optimization} $|$ \emph{Python, PyQt6, MySQL, Pandas, Scikit-learn, Pytest}}{\href{https://github.com/Kiadynewgate99/YUI}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{MVC desktop application inspired by Antananarivo's taxi-be network (3 iterative versions)}
+        \resumeItem{Graph model (31 stops, 39 segments) with BFS, DFS and Dijkstra}
+        \resumeItem{Compared 4 predictive models (synthetic data) and wrote 68 automated tests}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Orbit -- Student Association Management} $|$ \emph{HTML/CSS, JavaScript, PHP, PDO, MySQL}}{Local prototype}
+      \resumeItemListStart
+        \resumeItem{Multi-role web platform (Student, Manager, Admin): JSON API, 10 tables, CSV import/export}
+        \resumeItem{Security: bcrypt, opaque tokens, HttpOnly cookies, permissions, audit log}
+        \resumeItem{Cosine-similarity recommendations and schedule-conflict detection}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{iDent -- Identity Recognition System} $|$ \emph{Computer Vision, AI}}{\href{https://github.com/Kiadynewgate99/iDent}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Real-time or image-based face recognition with confidence scores, alerts and detection history}
+        \resumeItem{Identity management and administration interface}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Hackathons and Academic Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Neural Spring Hackathon}{Submitted}
+      {iDent project (Devpost)}{Result to be confirmed}
+    \resumeSubheading
+      {Peer support}{Year 1}
+      {Helped classmates with their coursework}{}
+  \resumeSubHeadingListEnd
+
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Java, Python, JavaScript, PHP, SQL (basics: C, C++, C\#)} \\
+     \textbf{Web}{: HTML5, CSS3, React.js, Node.js, Express.js, REST/JSON APIs} \\
+     \textbf{Databases}{: MySQL, MariaDB, relational modeling, transactions} \\
+     \textbf{Data \& AI}{: Pandas, Matplotlib, Scikit-learn} \\
+     \textbf{Tools \& Systems}{: Git, GitHub, Linux (Ubuntu/Debian), Bash, Apache, VS Code, Pytest} \\
+     \textbf{Learning}{: Docker, CI/CD, Spring Boot, TypeScript, web security (OWASP)}
+    }}
+ \end{itemize}
+
+\section{Languages and Interests}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Malagasy (native), French (advanced), English (good reading, speaking improving)} \\
+     \textbf{Interests}{: algorithms, AI, cybersecurity, chess, photography, beatmaking}
+    }}
+ \end{itemize}
+\end{document}
