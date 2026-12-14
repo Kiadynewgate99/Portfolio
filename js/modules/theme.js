@@ -1,3 +1,5 @@
+import { t } from './lang.js';
+
 const KEY = 'chotso-theme';
 
 // Garde le bouton de bascule (.tg) en phase avec le thème appliqué.
@@ -6,7 +8,7 @@ function syncToggle() {
   if (!btn) return;
   const light = document.documentElement.dataset.theme === 'light';
   btn.setAttribute('aria-pressed', String(light));
-  btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  btn.setAttribute('aria-label', light ? t().themeToDark : t().themeToLight);
 }
 
 export function initTheme() {

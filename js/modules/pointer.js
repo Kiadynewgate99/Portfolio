@@ -1,12 +1,23 @@
 // Lueur qui suit le curseur + léger parallaxe sur le portrait.
+// Désactivé en reduced-motion et pour les pointeurs tactiles/stylet ;
+// les écritures CSS sont regroupées par frame (requestAnimationFrame).
 export function initPointer() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement.style;
-  const av = document.getElementById('av');
+  let raf = 0, x = 0, y = 0;
   addEventListener('pointermove', (e) => {
-    root.setProperty('--mx', e.clientX + 'px');
-    root.setProperty('--my', e.clientY + 'px');
-    if (!av) return;
-    av.style.setProperty('--px', (e.clientX / innerWidth - 0.5) * -24 + 'px');
-    av.style.setProperty('--py', (e.clientY / innerHeight - 0.5) * -12 + 'px');
-  });
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      root.setProperty('--mx', x + 'px');
+      root.setProperty('--my', y + 'px');
+      // Re-cherche à chaque frame : le portrait est recréé à chaque re-rendu (langue).
+      const av = document.getElementById('av');
+      if (!av) return;
+      av.style.setProperty('--px', (x / innerWidth - 0.5) * -24 + 'px');
+      av.style.setProperty('--py', (y / innerHeight - 0.5) * -12 + 'px');
+    });
+  }, { passive: true });
 }

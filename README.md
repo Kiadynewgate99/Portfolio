@@ -11,6 +11,7 @@ Modular vanilla JS (ES modules). Open through a local server, e.g.:
 then visit http://localhost:8000
 
 - Edit content in `js/data/` (profile, stack levels, projects, icons)
+- UI language EN/FR via the nav toggle — all displayed strings live in `js/data/i18n.js`, state in `js/modules/lang.js`
 - Components in `js/components/`, effects in `js/modules/`
 - Portrait: `assets/img/image1.png` · project numbers use the local `DejaVu Sans` digit subset: `assets/fonts/dejavu-digits.woff`
 - CV (LaTeX): sources `assets/docs/cv_en.tex` / `cv_fr.tex` → `assets/cv-en.pdf` / `assets/cv-fr.pdf` (downloadable in English or French) + PNG previews `assets/img/cv-en.png` / `cv-fr.png` shown in the CV section. Regenerate with `assets/docs/build-cv.sh` (tectonic, pdflatex or xelatex; PNG via pdftoppm).
