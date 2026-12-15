@@ -8,12 +8,13 @@ export const profile = {
   phone: '+261 38 22 043 03',
   github: 'https://github.com/Kiadynewgate99',
   githubLabel: 'github.com/Kiadynewgate99',
-  // PDFs générés depuis LaTeX (assets/docs/cv_en.tex · cv_fr.tex, voir assets/docs/build-cv.sh) —
+  // PDFs générés depuis LaTeX (assets/docs/cv_en.tex: cv_fr.tex, voir assets/docs/build-cv.sh) —
   // affichés dans la section CV et téléchargeables en EN/FR. cv.pdf à la racine assets/ = copie EN.
   cv: { en: './assets/cv-en.pdf', fr: './assets/cv-fr.pdf' },
   cvPreview: { en: './assets/img/cv-en.png', fr: './assets/img/cv-fr.png' }, // PNG des PDF, affichés sur la page
   cvDownload: { en: 'Kiady-Franky-Rakotomalala-CV-EN.pdf', fr: 'Kiady-Franky-Rakotomalala-CV-FR.pdf' },
   avatar: './assets/img/image1.png',
+  asset3d: './assets/img/asset-3d.svg', // sculpture abstraite centrée dans le hero (remplace les images Manus absentes du zip)
   avatarWebp: ['./assets/img/image1.webp 780w', './assets/img/image1-520.webp 520w'],
   navHrefs: ['#top', '#about', '#cv', '#stack', '#projects', '#github', '#contact']
 };

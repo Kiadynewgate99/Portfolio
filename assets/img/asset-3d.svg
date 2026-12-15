@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Abstract stone and clay 3D sculpture">
+  <defs>
+    <radialGradient id="chrome" cx="35%" cy="28%" r="80%">
+      <stop offset="0%" stop-color="#F6EFE3"/>
+      <stop offset="42%" stop-color="#D3C6AF"/>
+      <stop offset="74%" stop-color="#9A8A72"/>
+      <stop offset="100%" stop-color="#655B4C"/>
+    </radialGradient>
+    <radialGradient id="clay" cx="34%" cy="28%" r="82%">
+      <stop offset="0%" stop-color="#EBC4A4"/>
+      <stop offset="48%" stop-color="#C99A78"/>
+      <stop offset="100%" stop-color="#8F6248"/>
+    </radialGradient>
+    <radialGradient id="stone" cx="36%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#E9E2D2"/>
+      <stop offset="55%" stop-color="#B7A98F"/>
+      <stop offset="100%" stop-color="#776B58"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8CCB4"/>
+      <stop offset="100%" stop-color="#8D7F68"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="320" cy="562" rx="215" ry="27" fill="#000000" opacity="0.20" filter="url(#soft)"/>
+
+  <!-- orbit ring behind -->
+  <ellipse cx="320" cy="338" rx="268" ry="108" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.55" transform="rotate(-18 320 338)"/>
+
+  <!-- main torus -->
+  <g transform="rotate(-18 320 350)">
+    <ellipse cx="320" cy="350" rx="192" ry="152" fill="none" stroke="url(#chrome)" stroke-width="72"/>
+    <ellipse cx="320" cy="350" rx="192" ry="152" fill="none" stroke="#FFFFFF" stroke-width="72" opacity="0.10" transform="translate(-14 -18)"/>
+    <ellipse cx="320" cy="350" rx="228" ry="188" fill="none" stroke="#3D362C" stroke-width="10" opacity="0.16" transform="translate(10 16)"/>
+    <!-- facets -->
+    <polygon points="180,300 250,250 285,320 205,365" fill="#FFFFFF" opacity="0.10"/>
+    <polygon points="400,430 470,390 455,455 385,475" fill="#2E2820" opacity="0.12"/>
+    <polygon points="300,215 360,200 380,250 320,265" fill="#FFFFFF" opacity="0.12"/>
+  </g>
+
+  <!-- clay sphere, top right -->
+  <circle cx="472" cy="178" r="88" fill="url(#clay)"/>
+  <ellipse cx="440" cy="145" rx="34" ry="20" fill="#FFFFFF" opacity="0.35" filter="url(#soft)" transform="rotate(-24 440 145)"/>
+
+  <!-- small stone sphere, bottom left -->
+  <circle cx="162" cy="462" r="46" fill="url(#stone)"/>
+  <ellipse cx="146" cy="444" rx="16" ry="9" fill="#FFFFFF" opacity="0.35" filter="url(#soft)" transform="rotate(-24 146 444)"/>
+
+  <!-- orbit dot -->
+  <circle cx="552" cy="300" r="13" fill="url(#stone)"/>
+</svg>

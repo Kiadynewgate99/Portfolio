@@ -41,7 +41,7 @@ function Legend(wrap) {
     }, label);
   });
   // Définitions des niveaux en texte visible (pas seulement en title).
-  const defs = levels.map((l) => `${st.levels[l.id].label} — ${st.levels[l.id].hint}`).join(' · ');
+  const defs = levels.map((l) => `${st.levels[l.id].label}: ${st.levels[l.id].hint}`).join(': ');
   return h('div', {},
     h('div', { class: 'legend rv' }, buttons),
     h('p', { class: 'stack-defs rv' }, defs));
@@ -69,5 +69,7 @@ export function Stack() {
     h('div', { class: 'group rv', style: `--d:${i % 3}` },
       h('h3', { class: 'mono' }, st.groups[i] || title),
       h('div', { class: 'bubbles' }, items.map(([name, lv]) => Bubble(name, lv))))));
-  return Section({ id: 'stack', idx: '03', title: st.title }, wrap);
+  const interests = h('p', { class: 'stack-interests rv' },
+    t().about.interestsLabel + ' : ' + t().about.interests);
+  return Section({ id: 'stack', idx: '03', title: st.title }, wrap, interests);
 }

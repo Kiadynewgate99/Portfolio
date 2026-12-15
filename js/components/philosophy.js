@@ -1,10 +1,12 @@
 import { h } from '../utils/dom.js';
 import { t } from '../modules/lang.js';
 
+// Déclaration centrale du modèle : première phrase en serif plein, seconde
+// en serif italique rouge, petite ligne en dessous.
 export function Philosophy() {
-  const [a, b] = t().philosophy.quote;
-  // Deuxième phrase en serif italique minuscule : contraste typographique
-  // avec la première, en capitales Anton (type design façon Damn Good Brands).
-  return h('section', { class: 'phil', id: 'way' },
-    h('blockquote', { class: 'rv' }, a, h('br'), h('span', { class: 'phil-serif' }, b)));
+  const s = t().philosophy;
+  const [a, b] = s.quote;
+  return h('section', { class: 'statement', id: 'way' },
+    h('p', { class: 'rv' }, a, h('br'), h('em', {}, b)),
+    s.note ? h('small', { class: 'rv' }, s.note) : null);
 }

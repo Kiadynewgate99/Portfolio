@@ -1,7 +1,7 @@
 import { h } from '../utils/dom.js';
 import { profile } from '../data/profile.js';
 import { t, getLang } from '../modules/lang.js';
-import { Section } from './section.js';
+import { outlineTitle } from './section.js';
 
 function Terminal(s) {
   return h('div', { class: 'term mono rv', style: '--d:2' },
@@ -12,25 +12,39 @@ function Terminal(s) {
     h('b', {}, profile.handle + '@dev'), ':', h('em', {}, '~'), '$ ', h('span', { class: 'cur' }));
 }
 
+// À propos fidèle au modèle : visuel à gauche (portrait plein et solide,
+// sans aucun fondu), grand titre et texte à droite, statistiques, puis
+// terminal, parcours, langues et centres d'intérêt en dessous.
 export function About() {
   const s = t();
   const [lead, ...rest] = s.about.paragraphs;
-  return Section({ id: 'about', idx: '01', title: s.about.title, outline: getLang() === 'fr' ? 1 : 0 },
-    h('div', { class: 'about' },
-      h('div', { class: 'rv', style: '--d:1' },
-        h('p', {}, h('strong', { style: 'color:var(--fg)' }, lead)),
+  return h('section', { id: 'about', class: 'section about-sec' },
+    h('p', { class: 'eyebrow' }, '01 / ' + s.about.eyebrow),
+    h('div', { class: 'about-grid' },
+      h('figure', { class: 'about-art' },
+        h('picture', {},
+          h('source', { srcset: profile.avatarWebp.join(', '), sizes: '(max-width: 800px) 88vw, 520px', type: 'image/webp' }),
+          h('img', { src: profile.avatar, alt: s.avatarAlt, width: 780, height: 412, loading: 'lazy', decoding: 'async' })),
+        h('small', {}, 'STUDENT / BUILDER / OBSERVER')),
+      h('div', {},
+        h('h2', { class: 'h-display rv' }, outlineTitle(s.about.title, getLang() === 'fr' ? 1 : 0)),
+        h('p', { class: 'lead' }, lead),
         rest.map((txt) => h('p', {}, txt)),
-        h('p', {}, h('a', { class: 'cv-link mono', href: '#cv' }, s.about.cvLink))),
-      Terminal(s)),
-    h('div', { class: 'edu rv' },
-      h('h3', { class: 'edu-heading' }, s.about.eduHeading),
-      s.about.education.map((e) => h('div', { class: 'edu-row' },
-        h('span', { class: 'edu-period mono' }, e.period),
-        h('div', {},
-          h('p', { class: 'edu-name' }, e.name),
-          h('p', { class: 'edu-points' }, e.points)))),
-      h('p', { class: 'edu-note' }, s.about.eduNote),
-      h('p', { class: 'edu-meta' },
-        s.about.languagesLabel + ' — ' + s.about.languages, h('br'),
-        s.about.interestsLabel + ' — ' + s.about.interests)));
+        h('p', {}, h('a', { class: 'pill mono', href: '#cv' }, s.about.cvLink)),
+        h('div', { class: 'stats' },
+          (s.about.stats || []).map(([value, label]) =>
+            h('span', {}, h('b', {}, value), label))))),
+    h('div', { class: 'about-lower' },
+      Terminal(s),
+      h('div', { class: 'edu rv' },
+        h('h3', { class: 'edu-heading' }, s.about.eduHeading),
+        s.about.education.map((e) => h('div', { class: 'edu-row' },
+          h('span', { class: 'edu-period mono' }, e.period),
+          h('div', {},
+            h('p', { class: 'edu-name' }, e.name),
+            h('p', { class: 'edu-points' }, e.points)))),
+        h('p', { class: 'edu-note' }, s.about.eduNote),
+        h('p', { class: 'edu-meta' },
+          s.about.languagesLabel + ' : ' + s.about.languages, h('br'),
+          s.about.interestsLabel + ' : ' + s.about.interests))));
 }

@@ -5,27 +5,34 @@ import { getLang, setLang, t } from '../modules/lang.js';
 
 let spy = null;
 
-export function Nav(onLangChange) {
-  const s = t();
-  // Le thème est déjà appliqué (script inline du <head> + initTheme)
-  // avant la création de la nav : l'état initial du bouton est donc juste.
-  const light = document.documentElement.dataset.theme === 'light';
-  const fr = getLang() === 'fr';
+// Topbar fidèle au modèle : liens répartis de chaque côté du logo central,
+// comme la grille du zip (premier lien au bord gauche, dernier au bord
+// droit). Tous les onglets importants y sont ; le logo central = Accueil.
+// Choix de langue et de mode : hors topbar, en pastilles fixes bas-gauche /
+// bas-droite (type « banner » du modèle), voir LangControl / ThemeControl.
+const LEFT = ['#about', '#cv', '#stack'];
+const RIGHT = ['#projects', '#github', '#contact'];
 
+export function Nav() {
+  const s = t();
   const linkEls = [];
-  const menu = h('ul', { id: 'nav-menu' },
-    s.navItems.map(([label, href]) => {
-      const a = h('a', { href, onclick: () => setOpen(false) }, label);
-      linkEls.push(a);
-      return h('li', {}, a);
-    }));
+  const makeLink = (label, href) => {
+    const a = h('a', { href, onclick: () => setOpen(false) }, label);
+    linkEls.push(a);
+    return h('li', {}, a);
+  };
+  const byHref = new Map(s.navItems.map(([label, href]) => [href, label]));
+  const sideList = (cls, hrefs) => h('ul', { class: 'nav-side ' + cls },
+    hrefs.filter((href) => byHref.has(href)).map((href) => makeLink(byHref.get(href), href)));
+
+  const menu = h('ul', { id: 'nav-menu', class: 'nav-mobile' },
+    s.navItems.map(([label, href]) => makeLink(label, href)));
 
   const burger = h('button', {
     class: 'burger', type: 'button',
     'aria-label': s.menuOpen, 'aria-expanded': 'false', 'aria-controls': 'nav-menu',
     onclick: () => setOpen(!menu.classList.contains('open'))
   }, h('span', { class: 'bar', 'aria-hidden': 'true' }),
-     h('span', { class: 'bar', 'aria-hidden': 'true' }),
      h('span', { class: 'bar', 'aria-hidden': 'true' }));
 
   function setOpen(open) {
@@ -37,15 +44,10 @@ export function Nav(onLangChange) {
   menu.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { setOpen(false); burger.focus(); }
   });
-
-  // Fermeture au clic/tap hors du menu mobile.
   document.addEventListener('pointerdown', (e) => {
     if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) setOpen(false);
   });
 
-  // Scrollspy : marque le lien de la section visible (reporté à la frame
-  // suivante : les sections sont montées dans le DOM juste après la nav).
-  // L'ancien observateur est déconnecté à chaque création de nav (re-rendu langue).
   requestAnimationFrame(() => {
     spy?.disconnect();
     spy = new IntersectionObserver((entries) => {
@@ -58,33 +60,45 @@ export function Nav(onLangChange) {
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    linkEls.forEach((a) => {
-      const el = document.getElementById(a.getAttribute('href').slice(1));
+    [...new Set(linkEls.map((a) => a.getAttribute('href').slice(1)))].forEach((id) => {
+      const el = document.getElementById(id);
       if (el) spy.observe(el);
     });
   });
 
-  // Bascule de langue EN/FR : label roulant (les deux codes empilés,
-  // translation verticale) façon Damn Good Brands, puis re-rendu complet.
-  const langBtn = h('button', {
-    class: 'lang-tg mono' + (fr ? ' is-fr' : ''), type: 'button',
+  return h('nav', {},
+    sideList('nav-left', LEFT),
+    h('a', { class: 'brand', href: '#top', onclick: () => setOpen(false), 'aria-label': profile.name }, 'KF'),
+    sideList('nav-rightlist', RIGHT),
+    burger,
+    menu);
+}
+
+// Pastille langue, fixe en bas à gauche (même type que le banner du modèle).
+export function LangControl(onLangChange) {
+  const s = t();
+  const fr = getLang() === 'fr';
+  return h('button', {
+    class: 'fixed-pill lang-pill mono' + (fr ? ' is-fr' : ''), type: 'button',
     'aria-label': s.langSwitch, title: s.langSwitch,
     onclick: () => { setLang(getLang() === 'fr' ? 'en' : 'fr'); onLangChange?.(); }
-  }, h('span', { class: 'lang-roll', 'aria-hidden': 'true' },
-    h('span', {}, 'EN'), h('span', {}, 'FR')));
+  },
+    h('span', { class: 'pill-dot', 'aria-hidden': 'true' }),
+    h('span', { class: 'lang-roll', 'aria-hidden': 'true' },
+      h('span', {}, 'EN'), h('span', {}, 'FR')));
+}
 
-  const themeBtn = h('button', {
-    class: 'tg', type: 'button',
+// Pastille mode (thème), fixe en bas à droite (même type que le banner).
+// La classe .tg est conservée : modules/theme.js y synchronise l'état.
+export function ThemeControl() {
+  const s = t();
+  const light = document.documentElement.dataset.theme === 'light';
+  return h('button', {
+    class: 'fixed-pill theme-pill mono tg' + (light ? '' : ' on'), type: 'button',
     'aria-pressed': String(light),
     'aria-label': light ? s.themeToDark : s.themeToLight,
     onclick: toggleTheme
-  });
-
-  return h('nav', {},
-    h('a', { class: 'brand', href: '#top', 'aria-label': profile.handle },
-      profile.handle.slice(0, -2).toUpperCase(),
-      h('span', { class: 'brand-serif', 'aria-hidden': 'true' }, profile.handle.slice(-2))),
-    menu,
-    burger,
-    h('div', { class: 'nav-actions' }, langBtn, themeBtn));
+  },
+    h('span', { class: 'pill-dot', 'aria-hidden': 'true' }),
+    h('span', { class: 'theme-label', 'aria-hidden': 'true' }, light ? s.themeLight : s.themeDark));
 }

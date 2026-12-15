@@ -1,4 +1,4 @@
-// Petit helper : h('div', { class: 'x' }, enfants...) — le texte passe par createTextNode (pas d'innerHTML).
+// Petit helper : h('div', { class: 'x' }, enfants...): le texte passe par createTextNode (pas d'innerHTML).
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {

@@ -98,7 +98,7 @@ function describe(e) {
 
 // Rend le mur de contributions : semaines en colonnes (dimanche -> samedi),
 // niveaux 0-4 de l'API. Les couleurs viennent des variables CSS du thème
-// (.gh-cell.lvl0..4) — le mur suit donc le mode sombre/clair du site.
+// (.gh-cell.lvl0..4): le mur suit donc le mode sombre/clair du site.
 function renderWall(data) {
   const days = Array.isArray(data.contributions) ? data.contributions : [];
   const total = (data.total && (data.total.lastYear ?? Object.values(data.total)[0])) ?? days.reduce((s, d) => s + (d.count || 0), 0);
@@ -128,7 +128,7 @@ function renderWall(data) {
 
   const weekEls = weeks.map((w) => h('div', { class: 'gh-week' },
     w.map((d) => d
-      ? h('span', { class: 'gh-cell lvl' + Math.min(4, Math.max(0, d.level || 0)), title: `${d.date} — ${d.count} contribution${d.count === 1 ? '' : 's'}`, 'aria-hidden': 'true' })
+      ? h('span', { class: 'gh-cell lvl' + Math.min(4, Math.max(0, d.level || 0)), title: `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`, 'aria-hidden': 'true' })
       : h('span', { class: 'gh-cell empty', 'aria-hidden': 'true' }))));
 
   const width = weeks.length * 12 - 2;
@@ -183,7 +183,7 @@ export function GitHubActivity() {
     if (profileRes.status === 'fulfilled') {
       const u = profileRes.value;
       stats.append(
-        fmt(s.publicRepos, { n: u.public_repos }) + ' · ' + u.followers + ' ' + (u.followers === 1 ? s.follower : s.followers) + ' · ' + u.following + ' ' + s.following + ' · ',
+        fmt(s.publicRepos, { n: u.public_repos }) + ': ' + u.followers + ' ' + (u.followers === 1 ? s.follower : s.followers) + ': ' + u.following + ' ' + s.following + ': ',
         h('a', { href: profile.github, target: '_blank', rel: 'noopener' }, '@' + username + ' ↗'));
     }
 
@@ -198,5 +198,5 @@ export function GitHubActivity() {
     }
   })();
 
-  return Section({ id: 'github', idx: '05', title: s.title }, wrap);
+  return Section({ id: 'github', idx: '04', title: s.title }, wrap);
 }

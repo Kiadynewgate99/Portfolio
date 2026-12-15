@@ -1,5 +1,5 @@
 // Icônes de technologies (paths : simple-icons, licence CC0). viewBox 24x24.
-// `path` = icône pleine · `els` = icône dessinée en traits.
+// `path` = icône pleine: `els` = icône dessinée en traits.
 export const icons = {
   unknown: { label: "Stack à préciser", stroke: true, els: [
     ['rect', { x: 4, y: 4, width: 16, height: 5, rx: 1 }],

@@ -1,4 +1,4 @@
-// Niveaux : 'beginner' | 'learning' | 'exploring' — modifie-les librement.
+// Niveaux : 'beginner' | 'learning' | 'exploring': modifie-les librement.
 const B = 'beginner', L = 'learning', E = 'exploring';
 
 export const levels = [

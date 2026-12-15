@@ -9,6 +9,9 @@ function syncToggle() {
   const light = document.documentElement.dataset.theme === 'light';
   btn.setAttribute('aria-pressed', String(light));
   btn.setAttribute('aria-label', light ? t().themeToDark : t().themeToLight);
+  btn.classList.toggle('on', !light);
+  const label = btn.querySelector('.theme-label');
+  if (label) label.textContent = light ? t().themeLight : t().themeDark;
 }
 
 export function initTheme() {
