@@ -1,4 +1,4 @@
-import { h } from '../utils/dom.js';
+import { h, svg } from '../utils/dom.js';
 import { profile } from '../data/profile.js';
 import { toggleTheme } from '../modules/theme.js';
 import { getLang, setLang, t } from '../modules/lang.js';
@@ -74,6 +74,28 @@ export function Nav() {
     menu);
 }
 
+// Icônes SVG des pastilles fixes, dessinées en traits (currentColor).
+const iconAttrs = (cls) => ({ viewBox: '0 0 24 24', class: 'fixed-pill-icon ' + cls, 'aria-hidden': 'true', focusable: 'false' });
+
+function GlobeIcon() {
+  return svg('svg', iconAttrs('icon-globe'),
+    svg('circle', { cx: '12', cy: '12', r: '9' }),
+    svg('path', { d: 'M3 12h18' }),
+    svg('path', { d: 'M12 3a15 15 0 0 1 0 18' }),
+    svg('path', { d: 'M12 3a15 15 0 0 0 0 18' }));
+}
+
+function SunIcon() {
+  return svg('svg', iconAttrs('icon-sun'),
+    svg('circle', { cx: '12', cy: '12', r: '4' }),
+    svg('path', { d: 'M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4' }));
+}
+
+function MoonIcon() {
+  return svg('svg', iconAttrs('icon-moon'),
+    svg('path', { d: 'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z' }));
+}
+
 // Pastille langue, fixe en bas à gauche (même type que le banner du modèle).
 export function LangControl(onLangChange) {
   const s = t();
@@ -83,12 +105,14 @@ export function LangControl(onLangChange) {
     'aria-label': s.langSwitch, title: s.langSwitch,
     onclick: () => { setLang(getLang() === 'fr' ? 'en' : 'fr'); onLangChange?.(); }
   },
-    h('span', { class: 'pill-dot', 'aria-hidden': 'true' }),
+    GlobeIcon(),
     h('span', { class: 'lang-roll', 'aria-hidden': 'true' },
       h('span', {}, 'EN'), h('span', {}, 'FR')));
 }
 
 // Pastille mode (thème), fixe en bas à droite (même type que le banner).
+// L’icône suit le thème courant : soleil en clair, lune en sombre
+// (classe .on synchronisée par modules/theme.js, bascule en CSS).
 // La classe .tg est conservée : modules/theme.js y synchronise l'état.
 export function ThemeControl() {
   const s = t();
@@ -99,6 +123,6 @@ export function ThemeControl() {
     'aria-label': light ? s.themeToDark : s.themeToLight,
     onclick: toggleTheme
   },
-    h('span', { class: 'pill-dot', 'aria-hidden': 'true' }),
+    SunIcon(), MoonIcon(),
     h('span', { class: 'theme-label', 'aria-hidden': 'true' }, light ? s.themeLight : s.themeDark));
 }

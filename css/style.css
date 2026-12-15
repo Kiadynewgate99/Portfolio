@@ -36,8 +36,10 @@ nav li a.active{font-weight:800}
 .fixed-pill:hover{border-color:var(--red)}
 .lang-pill{left:20px}
 .theme-pill{right:20px}
-.pill-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;flex:none}
-.theme-pill.on .pill-dot,.lang-pill.is-fr .pill-dot{background:var(--red);border-color:var(--red)}
+.fixed-pill-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-pill .icon-moon{display:none}
+.theme-pill.on .icon-moon{display:block}
+.theme-pill.on .icon-sun{display:none}
 .lang-roll{display:block;height:1em;overflow:hidden;line-height:1}
 .lang-roll span{display:block;height:1em;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .lang-pill.is-fr .lang-roll span{transform:translateY(-100%)}

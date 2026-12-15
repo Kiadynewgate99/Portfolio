@@ -24,7 +24,7 @@ export const ui = {
     captionsLeft: ['Understanding systems', 'before building them.'],
     captionsRight: ['L2 Computer Science: Esmia Innovation', 'Antananarivo, Madagascar'],
     marquee: ['C', 'Python', 'JavaScript', 'Java', 'Algorithms', 'Linux', 'Cryptography', 'AI'],
-    avatarAlt: 'Black and white portrait of chotso in a dark suit, hands open',
+    avatarAlt: 'Portrait of Kiady Franky in a white double-breasted suit, wearing glasses',
     emailAria: 'Email',
     about: {
       title: 'About me',
@@ -130,7 +130,7 @@ export const ui = {
     captionsLeft: ['Comprendre les systèmes', 'avant de les construire.'],
     captionsRight: ['L2 Informatique: Esmia Innovation', 'Antananarivo, Madagascar'],
     marquee: ['C', 'Python', 'JavaScript', 'Java', 'Algorithmes', 'Linux', 'Cryptographie', 'IA'],
-    avatarAlt: 'Portrait en noir et blanc de chotso en costume sombre, mains ouvertes',
+    avatarAlt: 'Portrait de Kiady Franky en costume blanc croisé, avec des lunettes',
     emailAria: 'E-mail',
     about: {
       title: 'À propos',

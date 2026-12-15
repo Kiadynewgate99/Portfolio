@@ -13,8 +13,8 @@ export const profile = {
   cv: { en: './assets/cv-en.pdf', fr: './assets/cv-fr.pdf' },
   cvPreview: { en: './assets/img/cv-en.png', fr: './assets/img/cv-fr.png' }, // PNG des PDF, affichés sur la page
   cvDownload: { en: 'Kiady-Franky-Rakotomalala-CV-EN.pdf', fr: 'Kiady-Franky-Rakotomalala-CV-FR.pdf' },
-  avatar: './assets/img/image1.png',
+  avatar: './assets/img/me.png',
   asset3d: './assets/img/asset-3d.svg', // sculpture abstraite centrée dans le hero (remplace les images Manus absentes du zip)
-  avatarWebp: ['./assets/img/image1.webp 780w', './assets/img/image1-520.webp 520w'],
+  avatarWebp: ['./assets/img/me.webp 780w', './assets/img/me-520.webp 520w'], // dérivés WebP de me.png (affichage), me.png = source
   navHrefs: ['#top', '#about', '#cv', '#stack', '#projects', '#github', '#contact']
 };
