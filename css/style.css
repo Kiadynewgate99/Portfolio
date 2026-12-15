@@ -111,6 +111,13 @@ nav li a.active{font-weight:800}
 .tile.red{background:var(--red);color:#000}
 .tile.cream{background:var(--cream);color:#000}
 .tile.black{background:#0d0d0d;border:1px solid var(--border-soft)}
+/* Mode sombre : chaque fenêtre projet est adaptée au fond noir.
+   Crème devient pierre foncée (texte os), noir est surélevé avec une
+   bordure nette, rouge du modèle conservé. Le clair garde le modèle. */
+:root:not([data-theme="light"]) .tile.cream{background:#26221c;color:#f5f3ea}
+:root:not([data-theme="light"]) .tile.cream small{color:rgba(245,243,234,.55)}
+:root:not([data-theme="light"]) .tile.cream p{color:rgba(245,243,234,.72)}
+:root:not([data-theme="light"]) .tile.black{background:#171717;border-color:rgba(255,255,255,.34)}
 .tile small{font:500 13px var(--ui);letter-spacing:.05em;text-transform:uppercase;position:relative;z-index:2}
 .tile.red small,.tile.cream small{color:rgba(0,0,0,.55)}
 .tile-object{position:absolute;right:3%;top:7%;width:42%;height:46%;object-fit:contain;filter:drop-shadow(20px 22px 18px rgba(0,0,0,.3));transform:rotate(8deg);pointer-events:none}
