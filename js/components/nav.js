@@ -68,7 +68,8 @@ export function Nav() {
 
   return h('nav', {},
     sideList('nav-left', LEFT),
-    h('a', { class: 'brand', href: '#top', onclick: () => setOpen(false), 'aria-label': profile.name }, 'KF'),
+    h('a', { class: 'brand', href: '#top', onclick: () => setOpen(false), 'aria-label': profile.name },
+      h('img', { class: 'brand-logo', src: profile.logo, alt: '', width: 353, height: 252 })),
     sideList('nav-rightlist', RIGHT),
     burger,
     menu);

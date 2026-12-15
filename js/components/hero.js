@@ -20,8 +20,8 @@ export function Hero() {
     h('h1', { class: 'hero-word', 'aria-label': 'Kiady Franky' },
       NameLine('KIADY', 0), NameLine('FRANKY', 5)),
     h('img', {
-      class: 'hero-object', src: profile.asset3d, alt: '', 'aria-hidden': 'true',
-      width: 640, height: 640, fetchpriority: 'high'
+      class: 'hero-object', src: profile.heroAsset, alt: '', 'aria-hidden': 'true',
+      width: 1080, height: 695, fetchpriority: 'high'
     }),
     h('p', { class: 'hero-note' }, noteA, h('br'), h('em', {}, noteB)),
     h('div', { class: 'bottom' },

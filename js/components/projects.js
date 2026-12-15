@@ -56,7 +56,7 @@ export function Projects() {
       h('small', {}, String(i + 1).padStart(2, '0') + (kind ? ' / ' + kind : '')),
     ];
     if (i === 0) {
-      kids.push(h('img', { class: 'tile-object', src: profile.asset3d, alt: '', 'aria-hidden': 'true', loading: 'lazy' }));
+      kids.push(h('img', { class: 'tile-object', src: profile.heroAsset, alt: '', 'aria-hidden': 'true', loading: 'lazy' }));
     }
     kids.push(
       h('h3', { class: i === 2 || i === 5 ? 'serif' : '' }, p.title),
